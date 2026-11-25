@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect } from 'react' ;
 
 import { io } from "socket.io-client";
 import { useNavigate } from 'react-router-dom';
-// const socket = io("http://localhost:8000");
 
 import styles from "../styles/videoComponent.module.css"
 import TextField from '@mui/material/TextField';
@@ -55,9 +54,7 @@ export default function VideoMeetComponent(){
     const videoRef = useRef([]);
     let [videos,setVideos] = useState([]);
 
-    // if(isChrome() == false){
-
-    // }
+   
     
      const getPermissions = async()=>{
         try{
@@ -328,7 +325,7 @@ export default function VideoMeetComponent(){
         socketRef.current = io.connect(server_url , {secure: false })
         socketRef.current.on('signal'  , gotMessageFromServer)
         socketRef.current.on('connect'  , ()=>{
-            socketRef.current.emit("join-call" , window.location.href)
+            socketRef.current.emit("join-call" , window.location.href, username)
 
             socketIdRef.current = socketRef.current.id 
             socketRef.current.on("chat-message" , addMessage)
@@ -337,7 +334,7 @@ export default function VideoMeetComponent(){
                 setVideos((videos) => videos.filter((video) => video.socketId != id))
             } )
 
-            socketRef.current.on("user-joined" , (id, clients) =>{
+            socketRef.current.on("user-joined" , (id, clients, usernames) =>{
 
                 clients.forEach((socketListId)=>{
                     connections[socketListId] = new RTCPeerConnection(peerConfigConnections)
@@ -354,7 +351,11 @@ export default function VideoMeetComponent(){
                         if(videoExists){
                             setVideos( videos =>{
                                 const updatedVideos = videos.map( video =>
-                                    video.socketId == socketListId ? { ...video , stream: event.stream } : video
+                                    video.socketId == socketListId ? { 
+                                        ...video , 
+                                        stream: event.stream, 
+                                    username: usernames[socketListId] || video.username,
+                                    } : video
 
                                 )
                                 videoRef.current = updatedVideos;
@@ -363,6 +364,7 @@ export default function VideoMeetComponent(){
                         }else {
                                 let newVideo = {
                                     socketId: socketListId,
+                                    username: usernames[socketListId] || 'Participant',
                                     stream: event.stream,
                                     autoPlay: true,
                                     playsinline: true
@@ -448,25 +450,7 @@ export default function VideoMeetComponent(){
     }
 }
 
-                // if(id == socketIdRef.current){
-                //     for( let id2 in connections){
-
-                //         if(id2 == socketIdRef.current) continue
-
-                //         try{
-                //             connections[id2].addStream(window.localStream)
-                //         }catch(e){    }
-
-                //         connections[id2].createOffer().then((description)=>{
-                //             connections[id2].setLocalDescription(description)
-                //             .then(()=>{
-                //                 console.log(connections[id2].localDescription) ; 
-                //                 socketRef.current.emit("signal" , id2, JSON.stringify({"sdp": connections[id2].localDescription}))
-                //             })
-                //             .catch( e=> console.log(e))
-                //         })
-                //     }
-                // }
+                
                 
             })
         })
@@ -498,7 +482,7 @@ export default function VideoMeetComponent(){
     }
 
 
-    let getDisplayMediaSuccess=()=>{
+    let getDisplayMediaSuccess=(stream)=>{
         try{
             window.localStream.getTracks().forEach( track => track.stop())
         } catch(e) { console.log(e)}
@@ -511,7 +495,7 @@ export default function VideoMeetComponent(){
 
             connections[id].addStream(window.localStream)
             connections[id].createOffer().then((description)=>{
-                connections[id].setlocalDescription(description)
+                connections[id].setLocalDescription(description)
                 .then(()=>{
                     socketRef.current.emit("signal" , id , JSON.stringify({ "sdp" : connections[id].localDescription}))
                 })
@@ -578,14 +562,14 @@ export default function VideoMeetComponent(){
     return (
         <div>
             {askForUsername == true ?
-            <div>
+            <div className= "preFace" >
 
-                <h2>Enter in Lobby </h2>
-                <TextField id="outlined-basic" label = "Username" value = {username} onChange={ e=>  setUsername(e.target.value)}></TextField>
-                <Button variant = "contained" onClick = {connect}> Connect</Button> 
+                <h2 style= { { 'paddingLeft': '20px' } }>Enter in Lobby </h2>
+                <TextField style= { { 'paddingLeft': '20px'}} id="outlined-basic" label = "Username" value = {username} onChange={ e=>  setUsername(e.target.value)}></TextField>
+                <Button    variant = "contained" onClick = {connect}> Connect</Button> 
 
-                <div>
-                <video ref = {localVideoRef} autoPlay muted> </video>
+                <div style= { { 'paddingLeft': '20px', 'paddingTop': '20px' }}>
+                <video  style= { {  'border' : '2px,solid , rgb(53, 123, 237)' , 'borderRadius' : '12px'}} ref = {localVideoRef} autoPlay muted> </video>
 
                 </div>
             </div> : <div className= {styles.meetVideoContainer}>
@@ -608,8 +592,8 @@ export default function VideoMeetComponent(){
 
                      </div>
                    <div className={ styles.chattingArea}>
-                        <TextField value = {message} onChange={e => setMessage( e.target.value)} id="outlined-basic" label="Write Message" variant="outlined" />
-                        <Button variant = "contained" onClick= {sendMessage} >Send</Button>
+                        <TextField size="small" value = {message} onChange={e => setMessage( e.target.value)} id="outlined-basic" label="Write Message" variant="outlined" />
+                        <Button size="small" variant = "contained" onClick= {sendMessage} >Send</Button>
                    </div>
                 </div>
                 </div> : <></>}
@@ -642,14 +626,14 @@ export default function VideoMeetComponent(){
                 </Badge>
                     </div> 
 
-              <video className={styles.meetUserVideo} ref = {localVideoRef} autoPlay muted> </video>
+              <video  className={styles.meetUserVideo} ref = {localVideoRef} autoPlay muted> </video>
                       <div className= {styles.conferenceView} >
                         { videos.map((video)=> (
 
                             <div 
                             
                              key = { video.socketId}>
-                                <h2> {video.socketId}</h2>
+                                <h2 style = {{ 'color': 'white', 'margin': '20px'}}> { video.username || "Participant"}</h2>
                                 <video
                                 class
                                 data-socket = {video.socketId}
@@ -671,4 +655,3 @@ export default function VideoMeetComponent(){
         </div>
     )
 }
-

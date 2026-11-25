@@ -1,10 +1,12 @@
 .meetVideoContainer{
+    
     position: relative;
     height: 100vh;
     background-color: rgb(14, 12, 56);
     
 }
  .meetUserVideo{
+    margin-left: 20px;
     position: absolute ;
     bottom:  10vh; 
     height: 20vh;  
@@ -48,7 +50,7 @@
     right: 0;
     border-radius: 10px;
     width: 30vh;
-    padding-inline : 20vh;
+    padding-inline : 1vh;
 }
 
 .chatContainer{
@@ -58,5 +60,7 @@
 
 .chattingArea{
     position: absolute ;
+    display: flex; flex-direction: row;
+    margin-bottom:25px;
     bottom: 0;
 }

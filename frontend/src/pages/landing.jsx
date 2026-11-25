@@ -15,7 +15,7 @@ export default function LandingPage(){
                 </div>
                 <div className='navList'> 
                     <p onClick = {()=>{
-                        router("/jwewe");
+                        router("/preface");
                     }}>Join as Guest</p>
                     <p
                     onClick = {()=>{
@@ -33,7 +33,7 @@ export default function LandingPage(){
                 <div>
                     <h1><span style={{color: "#d97500"}}>Connect</span> with your loved ones</h1>
                     <p>Cover a distance by ProConvo</p>
-                    <div role= "button">
+                    <div className= "getStarted" role= "button">
                         <Link to="/auth">Get Started</Link>
                     </div>
                 </div>

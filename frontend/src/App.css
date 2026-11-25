@@ -27,6 +27,16 @@
   cursor: pointer;
 }
 
+.getStarted, .navList div[role="button"]{
+   box-shadow: 0 0 0px rgba(0, 229, 255, 0.7);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.getStarted:hover , .navList div[role="button"]:hover{
+
+   box-shadow: 0 0 15px rgb(222, 218, 218), 0 0 50px rgba(239, 244, 244, 0.6)
+}
+
 .landingpageContainer nav .navList div{
   width: 100px;
   height: 50px;
@@ -77,6 +87,16 @@
   padding-inline: 20px;
   text-align: center;
 
+}
+.navList p {
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navList p:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
 }
 
 .meetContainer{

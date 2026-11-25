@@ -3,6 +3,7 @@ import {Server} from "socket.io" ;
 let connections = {}
 let messages ={}
 let timeOnline = {}
+let usernames = {}
 export const connectToSocket = (server)=>{
 
     const io = new Server(server, {
@@ -17,23 +18,28 @@ export const connectToSocket = (server)=>{
     io.on("connection" , (socket) =>{
         console.log("something connected") ;
 
-        socket.on("join-call" , (path)=>{
+        socket.on("join-call" , (path, username)=>{
                 if(connections[path] === undefined){
                     connections[path] = [] 
                 }
 
                 connections[path].push(socket.id)
 
+                usernames[socket.id] = username 
+
                 timeOnline[socket.id] = new Date()
                 
                 for(let a =0; a< connections[path].length; a++){
-                    io.to(connections[path][a]).emit("user-joined" , socket.id , connections[path])
+                    io.to(connections[path][a]).emit("user-joined" , socket.id , connections[path] 
+                        , usernames)
                 }
 
                 if( messages[path] != undefined){
                     for(let a =0; a< messages[path].lenght ; ++a){
-                        io.to(socket.id).emit("chat-message" , messages[path][a]["data"], 
-                            messages[path][a]['sender'], messages[path][a]['socket-id-sender'])
+                        io.to(socket.id).emit("chat-message" ,
+                             messages[path][a]["data"], 
+                            messages[path][a]['sender'],
+                             messages[path][a]['socket-id-sender'])
                     }
                 }
 
