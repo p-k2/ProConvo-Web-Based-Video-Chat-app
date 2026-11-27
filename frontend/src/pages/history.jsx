@@ -21,6 +21,8 @@ export default function History (){
 
             try{
                 const history = await getHistoryOfUser();
+
+
                 setMeetings(history)
             }
             catch (error){
@@ -31,14 +33,20 @@ export default function History (){
         fetchHistory() ;
     } , [])
 
-    let formatDate = (dateString) =>{
-        const date = new Date(dateString) ;
-        const day = date.getDate().toString().padStart(2,"0") ;
-        const month =(date.getMonth()+1).toString().padStart( 2, "0") ;
-        const year = date.getFullYear();
+ 
+            const formatDate = (dateString) => {
+    const date = new Date(parseInt(dateString, 10));
 
-        return `${day}/${month}/${year}`
+    if (isNaN(date.getTime())) {
+        return "Invalid Date";
     }
+
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");
+    const year = date.getFullYear();
+
+    return `${day}/${month}/${year}`;
+};
 
     return (
         <div>
@@ -49,19 +57,21 @@ export default function History (){
                     </IconButton>
             {
               meetings.length != 0 ?  meetings.map( (e,i) =>{
+             
                    return (
                     <>
 
                     
 
-                    <Card  key = {i} varinat = "outlined">
+                    <Card  key = {e._id} varinat = "outlined">
                           <CardContent>
       <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
-       Code: {e.meetingCode}
+       Code: {e.meeting_code}
       </Typography>
       <Typography sx={{ color: 'text.secondary', mb: 1.5 }}>
         Date: {formatDate(e.date)}
       </Typography>
+
 
     </CardContent>
 

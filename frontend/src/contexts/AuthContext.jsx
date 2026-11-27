@@ -58,6 +58,7 @@ export const AuthProvider= ({children}) =>{
                     token: localStorage.getItem("token")
                 }
             });
+
             return request.data 
         }
         catch (err){
@@ -77,6 +78,8 @@ export const AuthProvider= ({children}) =>{
             throw err;
         }
     }
+
+   
 
     const router = useNavigate();
 

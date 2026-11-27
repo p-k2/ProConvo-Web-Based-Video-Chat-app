@@ -9,6 +9,7 @@ router.route("/register").post(register)
 
 router.route("/add_to_activity").post(addtoHistory)
 
-router.route("/get_all_activity").post(getUserHistory)
+router.route("/get_all_activity").get(getUserHistory)
+
 
 export default router ;

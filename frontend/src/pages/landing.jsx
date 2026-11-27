@@ -1,6 +1,7 @@
 import React from 'react' ;
 import "../App.css";
 import { Link, useNavigate } from 'react-router-dom';
+import VideoCallIcon from "@mui/icons-material/VideoCall";
 
 export default function LandingPage(){
 
@@ -11,7 +12,8 @@ export default function LandingPage(){
             <nav>
 
                 <div className='NavHeader'>
-                    <h2>ProConvo</h2>
+                  {/* <VideoCallIcon className="brand-icon" />  */}
+                   <h2>ProConvo</h2>
                 </div>
                 <div className='navList'> 
                     <p onClick = {()=>{

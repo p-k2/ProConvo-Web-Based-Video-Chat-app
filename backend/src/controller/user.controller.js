@@ -101,4 +101,6 @@ const addtoHistory = async (req, res)=>{
     }
 }
 
-export {login , register ,getUserHistory , addtoHistory} ;
+
+
+export {login , register ,getUserHistory , addtoHistory } ;
